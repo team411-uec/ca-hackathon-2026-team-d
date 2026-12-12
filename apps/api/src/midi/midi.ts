@@ -6,10 +6,7 @@ export type { Note };
 // 先頭 60 秒のみ処理（前奏が 1 分を超える曲は対象外）
 const MAX_SECONDS = 60;
 
-export type Progress =
-  | { stage: "download"; percent: number }
-  | { stage: "separate"; percent: number }
-  | { stage: "pitch" };
+export type Progress = { stage: "download" | "separate"; percent: number };
 
 export const getMidi = async (
   id: string,
