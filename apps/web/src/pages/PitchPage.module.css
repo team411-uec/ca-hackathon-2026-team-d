@@ -1,0 +1,63 @@
+.page {
+  max-width: 375px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 24px;
+}
+.searchTitle {
+  font-size: 20px;
+  color: #d4c2db;
+}
+.searchButton {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: #efb05e;
+  cursor: pointer;
+}
+
+.searchIcon {
+  width: 25px;
+  height: 25px;
+  display: block;
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.searchInput {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  box-sizing: border-box;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 16px;
+}
+
+.loading {
+  margin-top: 24px;
+  color: #888;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
