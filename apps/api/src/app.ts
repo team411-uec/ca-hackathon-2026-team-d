@@ -1,13 +1,13 @@
 import { Hono } from "hono";
 import { getMidi } from "./midi/midi.js";
-import { getSearch, type SearchResult } from "./serch/serch.js";
+import { getSearch } from "./search/search.js";
 
 const app = new Hono()
   .basePath("/api")
   .get("/hello", (c) => c.json({ message: "Hello Hono!" }))
-  .get("/search", (c) => {
+  .get("/search", async (c) => {
     const query = c.req.query("q");
-    const videos = getSearch(query);
+    const videos = await getSearch(query);
     return c.json(videos);
   })
   .get("/midi", (c) => {
@@ -17,5 +17,4 @@ const app = new Hono()
   });
 
 export type AppType = typeof app;
-export type { SearchResult };
 export default app;
