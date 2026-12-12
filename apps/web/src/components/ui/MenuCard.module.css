@@ -1,0 +1,29 @@
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 154px;
+  padding: 0 32px;
+  border-radius: 32px;
+  background: var(--color-card);
+  color: var(--color-text-on-card);
+  text-decoration: none;
+  transition: transform 0.1s;
+}
+
+/* 押したときに少し縮む */
+.card:active {
+  transform: scale(0.97);
+}
+
+.reverse {
+  flex-direction: row-reverse;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.label {
+  font-size: 1.75rem;
+}
