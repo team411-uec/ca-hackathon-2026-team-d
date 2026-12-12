@@ -12,6 +12,8 @@ const app = new Hono()
     cors({
       origin: (origin) =>
         origin === "https://ca-hackathon-2026-team-d-api.miozune.dev" ||
+        // Cloudflare Pages の本番（hamokara.pages.dev）とプレビュー（xxx.hamokara.pages.dev）
+        /^https:\/\/([\w-]+\.)?hamokara\.pages\.dev$/.test(origin) ||
         /^http:\/\/localhost(:\d+)?$/.test(origin)
           ? origin
           : null,
