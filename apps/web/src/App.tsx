@@ -1,6 +1,6 @@
 import type { AppType } from "api";
 import { hc } from "hono/client";
-import { useEffect, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
@@ -11,6 +11,8 @@ const client = hc<AppType>("/");
 function App() {
   const [count, setCount] = useState(0);
   const [message, setMessage] = useState("");
+  const [input, setInput] = useState("");
+  const [result, setResult] = useState("");
 
   useEffect(() => {
     client.api.hello
@@ -18,6 +20,12 @@ function App() {
       .then((res) => res.json())
       .then((data) => setMessage(data.message));
   }, []);
+
+  const handleSearch = async (e: FormEvent) => {
+    e.preventDefault();
+    const res = await client.api.search.$get({ query: { q: input } });
+    setResult(await res.text());
+  };
 
   return (
     <>
@@ -34,6 +42,15 @@ function App() {
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p>
         </div>
+        <form onSubmit={handleSearch}>
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="文字を入力"
+          />
+          <button type="submit">表示</button>
+        </form>
+        <p>入力結果: {result}</p>
         <button type="button" className="counter" onClick={() => setCount((count) => count + 1)}>
           Count is {count}
         </button>
