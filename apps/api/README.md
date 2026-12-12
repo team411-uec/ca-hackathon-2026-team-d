@@ -1,8 +1,19 @@
-```
-npm install
-npm run dev
+# バックエンド
+
+## 開発環境
+
+```bash
+cp .env.example .env
+# APIキーを埋める
+pnpm dev
 ```
 
-```
-open http://localhost:3000
+http://localhost:3000 で開けます
+
+## 本番環境
+
+```bash
+cp .env.example .env
+# APIキーを埋める
+pnpm build && pnpm start
 ```
