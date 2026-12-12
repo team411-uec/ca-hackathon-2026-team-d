@@ -1,7 +1,30 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
+import { ProgressBar } from "../components/ui/ProgressBar";
 import { type SearchResult } from "../lib/api";
 import styles from "./AnalyzePage.module.css";
+
+type Progress =
+  | { stage: "download"; percent: number }
+  | { stage: "separate"; percent: number }
+  | { stage: "pitch" };
+
+const STAGE_LABELS: Record<Progress["stage"], string> = {
+  download: "音声をダウンロード中…",
+  separate: "ボーカルを分離中…",
+  pitch: "音程を解析中…",
+};
+
+function calculateProgress(p: Progress): number {
+  switch (p.stage) {
+    case "download":
+      return p.percent * 0.5;
+    case "separate":
+      return 50 + p.percent * 0.4;
+    case "pitch":
+      return 90;
+  }
+}
 
 type Note = { pitch: number; start: number; end: number };
 
@@ -96,6 +119,8 @@ export function AnalyzePage() {
   const result = (location.state as LocationState | undefined)?.result;
 
   const [isAnalyzing, setIsAnalyzing] = useState(true);
+  const [progress, setProgress] = useState(0);
+  const [stage, setStage] = useState<Progress["stage"]>("download");
   const [notes, setNotes] = useState<Note[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -107,9 +132,16 @@ export function AnalyzePage() {
 
     const es = new EventSource(`/api/midi?id=${encodeURIComponent(result.id)}`);
 
+    const handleProgress = (e: MessageEvent) => {
+      const data: Progress = JSON.parse(e.data);
+      setStage(data.stage);
+      setProgress(calculateProgress(data));
+    };
+
     const handleDone = (e: MessageEvent) => {
       const data: Note[] = JSON.parse(e.data);
       setNotes(data);
+      setProgress(100);
       setIsAnalyzing(false);
       es.close();
     };
@@ -120,6 +152,7 @@ export function AnalyzePage() {
       es.close();
     };
 
+    es.addEventListener("progress", handleProgress);
     es.addEventListener("done", handleDone);
     es.addEventListener("error", handleError);
 
@@ -137,7 +170,7 @@ export function AnalyzePage() {
       <img src={result.thumbnail} alt="" className={styles.thumbnail} />
       <h1 className={styles.title}>{result.title}</h1>
 
-      {isAnalyzing && <p className={styles.analyzing}>解析中…</p>}
+      {isAnalyzing && <ProgressBar progress={progress} label={STAGE_LABELS[stage]} />}
 
       {error && <p className={styles.error}>{error}</p>}
 
