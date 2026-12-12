@@ -3,8 +3,7 @@ import styles from "./PitchPage.module.css";
 import { useState } from "react";
 import searchIcon from "../assets/icons/searchIcon.svg";
 import { SearchResultCard } from "../components/ui/SearchResultCard";
-import { client } from "../lib/api";
-import type { SearchResult } from "api";
+import { client, type SearchResult } from "../lib/api";
 
 export function PitchPage() {
   const [keyWord, setKeyWord] = useState("");

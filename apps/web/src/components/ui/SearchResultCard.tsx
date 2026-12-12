@@ -1,4 +1,4 @@
-import type { SearchResult } from "api";
+import type { SearchResult } from "../../lib/api";
 import styles from "./SearchResultCard.module.css";
 
 type Props = {
