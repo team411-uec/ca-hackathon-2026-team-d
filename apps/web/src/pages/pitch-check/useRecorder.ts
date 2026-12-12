@@ -6,6 +6,8 @@ export type RecorderStatus = "idle" | "requesting" | "recording";
 export function useRecorder() {
   const [status, setStatus] = useState<RecorderStatus>("idle");
   const [error, setError] = useState<string | null>(null);
+  /** 録音中のマイクの音声。音量の表示などに使う */
+  const [stream, setStream] = useState<MediaStream | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<Blob[]>([]);
@@ -13,6 +15,7 @@ export function useRecorder() {
   const releaseMic = useCallback(() => {
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
+    setStream(null);
   }, []);
 
   const start = useCallback(async () => {
@@ -21,6 +24,7 @@ export function useRecorder() {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
+      setStream(stream);
 
       const recorder = new MediaRecorder(stream);
       chunksRef.current = [];
@@ -67,5 +71,5 @@ export function useRecorder() {
     };
   }, [releaseMic]);
 
-  return { status, error, start, stop };
+  return { status, error, stream, start, stop };
 }

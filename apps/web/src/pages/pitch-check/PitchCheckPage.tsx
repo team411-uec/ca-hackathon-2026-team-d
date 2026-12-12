@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import micIcon from "../../assets/icons/mic.svg";
 import { frequencyToNote, type Note } from "../../lib/notes";
 import { detectPitch } from "./detectPitch";
@@ -6,6 +6,7 @@ import { Modal } from "./Modal";
 import styles from "./PitchCheckPage.module.css";
 import { ResultModal } from "./ResultModal";
 import { SavedNoteList } from "./SavedNoteList";
+import { useAudioLevel } from "./useAudioLevel";
 import { useRecorder } from "./useRecorder";
 
 type Phase = { type: "idle" } | { type: "analyzing" } | { type: "result"; note: Note | null };
@@ -15,7 +16,9 @@ const MIN_ANALYZING_MS = 800;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function PitchCheckPage() {
-  const { status, error, start, stop } = useRecorder();
+  const { status, error, stream, start, stop } = useRecorder();
+  const recordButtonRef = useRef<HTMLButtonElement>(null);
+  useAudioLevel(stream, recordButtonRef);
   const [phase, setPhase] = useState<Phase>({ type: "idle" });
   const isRecording = status === "recording";
 
@@ -52,6 +55,7 @@ export function PitchCheckPage() {
         を録音
       </h1>
       <button
+        ref={recordButtonRef}
         type="button"
         className={`${styles.recordButton} ${isRecording ? styles.recording : ""}`}
         onClick={() => void handleClick()}
