@@ -67,6 +67,29 @@ type LocationState = {
   result: SearchResult;
 };
 
+type NoteInfoProps = {
+  label: string;
+  pitch: number;
+};
+
+function NoteInfo({ label, pitch }: NoteInfoProps) {
+  return (
+    <div className={styles.resultBox}>
+      <p className={styles.resultLabel}>{label}</p>
+      <p className={styles.note}>{midiToNoteName(pitch)}</p>
+      <p className={styles.japaneseNote}>{midiToJapaneseNoteName(pitch)}</p>
+      <p className={styles.frequency}>{midiToFrequency(pitch).toFixed(2)} Hz</p>
+      <button
+        type="button"
+        className={styles.playButton}
+        onClick={() => playTone(midiToFrequency(pitch))}
+      >
+        音を鳴らす
+      </button>
+    </div>
+  );
+}
+
 export function AnalyzePage() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -106,9 +129,6 @@ export function AnalyzePage() {
   }, [result, navigate]);
 
   const firstNote = notes?.[0];
-  const noteName = firstNote ? midiToNoteName(firstNote.pitch) : null;
-  const japaneseNoteName = firstNote ? midiToJapaneseNoteName(firstNote.pitch) : null;
-  const frequency = firstNote ? midiToFrequency(firstNote.pitch) : null;
 
   if (!result) return null;
 
@@ -122,19 +142,11 @@ export function AnalyzePage() {
       {error && <p className={styles.error}>{error}</p>}
 
       {firstNote && !isAnalyzing && (
-        <div className={styles.resultBox}>
-          <p className={styles.resultLabel}>最初の音</p>
-          <p className={styles.note}>{noteName}</p>
-          <p className={styles.japaneseNote}>{japaneseNoteName}</p>
-          <p className={styles.frequency}>{frequency?.toFixed(2)} Hz</p>
-          <button
-            type="button"
-            className={styles.playButton}
-            onClick={() => frequency && playTone(frequency)}
-          >
-            音を鳴らす
-          </button>
-        </div>
+        <>
+          <NoteInfo label="最初の音" pitch={firstNote.pitch} />
+          <NoteInfo label="三度下（短三度）" pitch={firstNote.pitch - 3} />
+          <NoteInfo label="三度下（長三度）" pitch={firstNote.pitch - 4} />
+        </>
       )}
 
       <Link to="/pitch" className={styles.back}>
