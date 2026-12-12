@@ -1,8 +1,9 @@
 import { Hono } from "hono";
-import { env } from "hono/adapter";
 import { cors } from "hono/cors";
 import { streamSSE } from "hono/streaming";
+import { getYoutubeApiKey } from "./env.js";
 import { getMidi } from "./midi/midi.js";
+import { isAgeRestricted } from "./midi/youtube.js";
 import { getSearch } from "./search/search.js";
 
 const app = new Hono()
@@ -11,6 +12,8 @@ const app = new Hono()
     cors({
       origin: (origin) =>
         origin === "https://ca-hackathon-2026-team-d-api.miozune.dev" ||
+        // Cloudflare Pages の本番（hamokara.pages.dev）とプレビュー（xxx.hamokara.pages.dev）
+        /^https:\/\/([\w-]+\.)?hamokara\.pages\.dev$/.test(origin) ||
         /^http:\/\/localhost(:\d+)?$/.test(origin)
           ? origin
           : null,
@@ -19,13 +22,14 @@ const app = new Hono()
   .get("/hello", (c) => c.json({ message: "Hello Hono!" }))
   .get("/search", async (c) => {
     const query = c.req.query("q");
-    const { YOUTUBE_API_KEY } = env<{ YOUTUBE_API_KEY?: string }>(c);
-    const videos = await getSearch(query, YOUTUBE_API_KEY);
+    const videos = await getSearch(query, getYoutubeApiKey(c));
     return c.json(videos);
   })
-  .get("/midi", (c) => {
+  .get("/midi", async (c) => {
     const id = c.req.query("id");
     if (!id || !/^[\w-]{11}$/.test(id)) return c.json({ error: "invalid id" }, 400);
+    if (await isAgeRestricted(id, getYoutubeApiKey(c)))
+      return c.json({ error: "age restricted" }, 403);
     return streamSSE(
       c,
       async (stream) => {
