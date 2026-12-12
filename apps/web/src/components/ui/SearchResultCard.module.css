@@ -1,12 +1,16 @@
 .card {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 18px;
   width: 100%;
-  padding: 12px;
-  border: 1px solid #d9d9d9;
-  border-radius: 12px;
-  background: #fff;
+  max-width: 314px;
+  min-height: 126px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 18px;
+  border: 1px solid #d9c4e3;
+  border-radius: 11px;
+  background: #fff7ec;
   text-align: left;
   cursor: pointer;
   transition: transform 0.1s;
@@ -17,15 +21,16 @@
 }
 
 .thumbnail {
-  width: 120px;
-  height: 68px;
+  width: 138px;
+  height: 81px;
+  flex: 0 0 138px;
   object-fit: cover;
-  border-radius: 8px;
-  flex-shrink: 0;
+  background: #d9d9d9;
 }
 
 .title {
-  font-size: 16px;
-  color: #333;
-  line-height: 1.4;
+  min-width: 0;
+  font-size: 28px;
+  color: #111;
+  line-height: 1.2;
 }

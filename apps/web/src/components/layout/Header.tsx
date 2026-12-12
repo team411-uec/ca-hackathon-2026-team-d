@@ -5,7 +5,7 @@ export function Header() {
   return (
     <header className={styles.header}>
       <Link to="/" className={styles.title}>
-        タイトル
+        ハモカラ
       </Link>
     </header>
   );

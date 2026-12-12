@@ -55,9 +55,14 @@
   color: #888;
 }
 
+.error {
+  margin-top: 24px;
+  color: #e74c3c;
+}
+
 .results {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 30px;
   margin-top: 24px;
 }

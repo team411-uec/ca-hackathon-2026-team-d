@@ -1,0 +1,78 @@
+.page {
+  max-width: 375px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.thumbnail {
+  width: 240px;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.title {
+  margin: 16px 0 24px;
+  font-size: 20px;
+  color: #333;
+}
+
+.analyzing {
+  color: #888;
+}
+
+.resultBox {
+  margin-top: 24px;
+}
+
+.resultLabel {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.note {
+  margin: 8px 0 4px;
+  font-size: 32px;
+  font-weight: bold;
+  color: #efb05e;
+}
+
+.japaneseNote {
+  margin: 4px 0 8px;
+  font-size: 24px;
+  color: #d4c2db;
+}
+
+.frequency {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.playButton {
+  margin-top: 16px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #efb05e;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.playButton:active {
+  transform: scale(0.97);
+}
+
+.error {
+  margin-top: 24px;
+  color: #e74c3c;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 24px;
+}
