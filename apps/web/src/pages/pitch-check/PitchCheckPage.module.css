@@ -1,0 +1,446 @@
+/* 画面の高さ（ヘッダーを除く）に収め、はみ出す分はカード一覧の中だけでスクロールさせる */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  height: calc(100dvh - var(--header-height));
+  max-width: 375px;
+  margin: 0 auto;
+  padding: 48px 24px 24px;
+}
+
+/* 見出しやボタンは縮ませない */
+.page > * {
+  flex-shrink: 0;
+}
+
+.heading {
+  margin: 0;
+  color: var(--color-header);
+  font-size: 1.75rem;
+  font-weight: normal;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.recordButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 224px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-card);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+/* 押したときに少し縮む */
+.recordButton:active {
+  transform: scale(0.95);
+}
+
+.recordButton:disabled {
+  cursor: wait;
+}
+
+/* 録音中：丸ボタンの周りをヘッダー色のリングが回る */
+.recording::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border: 6px solid transparent;
+  border-top-color: var(--color-header);
+  border-right-color: var(--color-header);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 文字が出たり消えたりしてもレイアウトがずれないよう、高さを確保しておく */
+.status {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--color-header);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.error {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ---------- モーダルの中身 ---------- */
+
+.modalTitle {
+  margin: 0;
+  color: var(--color-header);
+  font-size: 1.5rem;
+  font-weight: normal;
+}
+
+.modalMessage {
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* 解析中のくるくる */
+.spinner {
+  width: 56px;
+  height: 56px;
+  border: 6px solid var(--color-card);
+  border-top-color: var(--color-header);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* ---------- ボタン ---------- */
+
+.primaryButton,
+.secondaryButton {
+  width: 100%;
+  padding: 12px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.primaryButton:active:not(:disabled),
+.secondaryButton:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.primaryButton {
+  border: none;
+  background: var(--color-card);
+  color: var(--color-text-on-card);
+}
+
+.secondaryButton {
+  border: 2px solid var(--color-header);
+  background: transparent;
+  color: var(--color-header);
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled,
+.smallButton:disabled,
+.stepButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 文字だけの控えめなボタン */
+.textButton,
+.dangerTextButton {
+  padding: 8px;
+  border: none;
+  background: none;
+  color: #6b7280;
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.dangerTextButton {
+  color: #c0392b;
+}
+
+.buttonRow {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.buttonRow > * {
+  flex: 1;
+}
+
+/* ---------- 保存名の入力 ---------- */
+
+.saveLabel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  /* 横並びのときに、ボタンを押し出さず自分が縮むようにする */
+  min-width: 0;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.saveInput {
+  /* input は初期状態で約20文字分の幅を持つので、親の幅に合わせて縮めるようにする */
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 2px solid var(--color-header);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.saveInput:focus {
+  outline: 2px solid var(--color-card);
+  outline-offset: 1px;
+}
+
+/* 保存名の入力欄と「変更」ボタンを横に並べる */
+.renameRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+.smallButton {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--color-header);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* ---------- 音の高さの編集 ---------- */
+
+.pitchEditor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.pitchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.stepButton {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-header);
+  color: #ffffff;
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.stepButton:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.pitchValue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pitchSolfege {
+  color: var(--color-header);
+  font-size: 3.5rem;
+  line-height: 1.1;
+}
+
+.pitchName {
+  color: var(--color-text);
+  font-size: 1.125rem;
+}
+
+.pitchDiff {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.8125rem;
+}
+
+.inlineButton {
+  margin-left: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-header);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- 保存した音のカード一覧 ---------- */
+
+/* 残りの高さをすべて使い、カードが多いときはここだけスクロールする */
+.resultList {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.resultList > li {
+  flex-shrink: 0;
+}
+
+.resultCard {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 16px;
+  border: 2px solid var(--color-card);
+  border-radius: 12px;
+  background: #ffffff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.resultCard:active {
+  transform: scale(0.98);
+}
+
+.resultInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.resultName {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.badge,
+.countBadge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.6875rem;
+}
+
+.badge {
+  background: var(--color-header);
+}
+
+.countBadge {
+  background: #e0b45a;
+}
+
+.resultNote {
+  display: flex;
+  align-items: baseline;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.resultSolfege {
+  color: var(--color-header);
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.resultNoteName {
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+
+/* たたんだグループ：後ろのカードが少しずつ下にずれて重なって見える */
+.stack {
+  position: relative;
+}
+
+/* 手前のカードとまったく同じ大きさにして、transform でずらすだけにする */
+.stackLayer {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-card);
+  border-radius: 12px;
+  background: #fffdf8;
+}
+
+.stackLayer1 {
+  z-index: 1;
+  transform: translateY(6px) scaleX(0.95);
+}
+
+.stackLayer2 {
+  z-index: 0;
+  transform: translateY(12px) scaleX(0.9);
+}
+
+/* 展開したグループ：フォルダのように左の線でまとまりを示す */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 10px;
+  border-left: 3px solid var(--color-header);
+}
+
+.groupHeader {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 4px;
+  border: none;
+  background: none;
+  color: var(--color-header);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.groupList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
