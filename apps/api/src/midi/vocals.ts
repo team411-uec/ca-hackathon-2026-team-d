@@ -12,7 +12,7 @@ const PY_DIR = fileURLToPath(new URL("../../py", import.meta.url));
 /** pitch は MIDI ノート番号、start・end は歌い出しからの秒数 */
 export type Note = { pitch: number; start: number; end: number };
 
-/** ステレオ PCM（44.1kHz f32le）からボーカルの歌い出し以降のメロディを採譜する */
+/** ステレオ PCM（44.1kHz f32le）からボーカルの歌い出しの 1 音を採譜する（見つからなければ空配列） */
 export async function transcribeVocals(
   pcm: Float32Array,
   onProgress?: (p: Progress) => void,
