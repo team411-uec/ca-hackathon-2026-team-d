@@ -9,6 +9,16 @@ export const CHANNELS = 2;
 const TIMEOUT = 120_000;
 const MAX_ATTEMPTS = 3;
 
+/** 年齢制限付き動画か（yt-dlp はログインなしで取得できない）。 */
+export async function isAgeRestricted(id: string, key: string): Promise<boolean> {
+  const params = new URLSearchParams({ part: "contentDetails", id, key });
+  const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?${params}`);
+  if (res.ok === false) throw new Error(`YouTube API error: ${res.status} ${await res.text()}`);
+  const data: { items: { contentDetails: { contentRating?: { ytRating?: string } } }[] } =
+    await res.json();
+  return data.items[0]?.contentDetails.contentRating?.ytRating === "ytAgeRestricted";
+}
+
 /** YouTube 音声を Float32 ステレオ PCM として取得する（403 対策で最大 3 回リトライ）。 */
 export async function fetchPcm(
   id: string,
