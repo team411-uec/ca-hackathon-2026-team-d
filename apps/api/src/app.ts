@@ -47,4 +47,5 @@ const app = new Hono()
   });
 
 export type AppType = typeof app;
+export type { Note } from "./midi/midi.js";
 export default app;
