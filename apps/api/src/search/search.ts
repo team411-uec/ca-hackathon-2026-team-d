@@ -23,10 +23,9 @@ const decodeHtml = (text: string) =>
     .replaceAll("&gt;", ">")
     .replaceAll("&amp;", "&");
 
-export const getSearch = async (q: string | undefined) => {
+export const getSearch = async (q: string | undefined, key: string | undefined) => {
   if (!q) return [];
 
-  const key = process.env.YOUTUBE_API_KEY;
   if (!key) throw new Error("YOUTUBE_API_KEY is not set");
 
   const params = new URLSearchParams({
