@@ -130,7 +130,9 @@ export function AnalyzePage() {
       return;
     }
 
-    const es = new EventSource(`/api/midi?id=${encodeURIComponent(result.id)}`);
+    const es = new EventSource(
+      `${import.meta.env.VITE_API_URL ?? ""}/api/midi?id=${encodeURIComponent(result.id)}`,
+    );
 
     const handleProgress = (e: MessageEvent) => {
       const data: Progress = JSON.parse(e.data);
