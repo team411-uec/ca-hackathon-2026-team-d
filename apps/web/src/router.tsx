@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router";
 import { RootLayout } from "./components/layout/RootLayout";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { PitchPage } from "./pages/PitchPage";
 
 export const router = createBrowserRouter([
   {
@@ -9,7 +10,7 @@ export const router = createBrowserRouter([
     element: <RootLayout />,
     children: [
       { index: true, element: <HomePage /> },
-      // 例: { path: "detail/:id", element: <DetailPage /> },
+      { path: "pitch", element: <PitchPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

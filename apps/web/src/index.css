@@ -1,11 +1,14 @@
 :root {
-  /* デザイントークン（Figma の値が決まったら差し替える） */
-  --color-primary: #3b82f6;
+  --color-header: #d4c2d8;
+  --color-bg: #fff7ec;
+  --color-text-on-header: #ffffff;
   --color-text: #1f2937;
-  --color-bg: #ffffff;
-  --font-base: system-ui, sans-serif;
+  --font-base: "LXGW Marker Gothic", system-ui, sans-serif;
+  --header-height: 64px;
   --radius: 8px;
   --space: 8px;
+  --color-card: #fcd68e;
+  --color-text-on-card: #ffffff;
 }
 
 *,
