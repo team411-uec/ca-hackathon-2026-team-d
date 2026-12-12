@@ -1,10 +1,20 @@
 import { Hono } from "hono";
 import { env } from "hono/adapter";
+import { cors } from "hono/cors";
 import { getMidi } from "./midi/midi.js";
 import { getSearch } from "./search/search.js";
 
 const app = new Hono()
   .basePath("/api")
+  .use(
+    cors({
+      origin: (origin) =>
+        origin === "https://ca-hackathon-2026-team-d-api.miozune.dev" ||
+        /^http:\/\/localhost(:\d+)?$/.test(origin)
+          ? origin
+          : null,
+    }),
+  )
   .get("/hello", (c) => c.json({ message: "Hello Hono!" }))
   .get("/search", async (c) => {
     const query = c.req.query("q");
