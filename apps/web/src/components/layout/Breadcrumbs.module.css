@@ -1,0 +1,74 @@
+.breadcrumbs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--breadcrumb-height);
+  padding: 0 12px;
+  overflow-x: auto;
+}
+
+/* 音符と文字が並んでいる範囲だけの幅になる箱 */
+.score {
+  position: relative;
+  flex-shrink: 0;
+  width: max-content;
+  height: 100%;
+}
+
+/* 五線譜。線は 6px おきに 5 本。左右の端は小節線。目立たないようテーマのオレンジで引く */
+.staff {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 25px;
+  border-right: 3px solid var(--color-card);
+  border-left: 1px solid var(--color-card);
+  background: repeating-linear-gradient(to bottom, var(--color-card) 0 1px, transparent 1px 6px);
+  transform: translateY(-50%);
+}
+
+.list {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  margin: 0;
+  padding: 0 10px;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-header);
+}
+
+/* 音符。階層（--step）が深いほど一段ずつ上に置く */
+.note {
+  flex-shrink: 0;
+  transform: translateY(calc(var(--step) * -3px));
+}
+
+/* 文字の後ろだけ背景色で塗り、五線の上でも読めるようにする */
+.label {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--color-bg);
+  color: var(--color-header);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.label:hover {
+  text-decoration: underline;
+}
+
+.current .label {
+  color: var(--color-text);
+}
