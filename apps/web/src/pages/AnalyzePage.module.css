@@ -1,8 +1,37 @@
+/* 画面の高さ（ヘッダーを除く）に収め、結果の一覧だけをスクロールさせる */
 .page {
+  display: flex;
+  flex-direction: column;
+  /* パンくずリストがないときも動くよう、--breadcrumb-height が未定義なら 0 として扱う */
+  height: calc(100dvh - var(--header-height) - var(--breadcrumb-height, 0px));
   max-width: 375px;
   margin: 0 auto;
-  padding: 32px 24px;
   text-align: center;
+}
+
+/* 動画の情報と進み具合。スクロールしない */
+.top {
+  flex-shrink: 0;
+  padding: 24px 24px 8px;
+}
+
+/*
+ * 結果の一覧。ここだけスクロールし、下部に固定したマイクエリア（RecordCompareDock）の裏側を通る。
+ * 最後の項目までマイクエリアの上に出せるよう、下にマイクエリアの高さ分の余白を取る。
+ */
+.results {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 8px 24px calc(190px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.results > * {
+  flex-shrink: 0;
 }
 
 .thumbnail {

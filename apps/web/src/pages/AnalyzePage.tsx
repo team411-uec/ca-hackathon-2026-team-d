@@ -2,7 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { ProgressBar } from "../components/ui/ProgressBar";
 import { type SearchResult } from "../lib/api";
+import { type Note as SungNote } from "../lib/notes";
 import styles from "./AnalyzePage.module.css";
+import { ComparisonCard } from "./analyze/ComparisonCard";
+import { RecordCompareDock } from "./analyze/RecordCompareDock";
 
 type Progress =
   | { stage: "download"; percent: number }
@@ -123,6 +126,8 @@ export function AnalyzePage() {
   const [stage, setStage] = useState<Progress["stage"]>("download");
   const [notes, setNotes] = useState<Note[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /** 下部のマイクで録音した、自分の歌い出しの音 */
+  const [sungNote, setSungNote] = useState<SungNote | null>(null);
 
   useEffect(() => {
     if (!result?.id) {
@@ -169,24 +174,37 @@ export function AnalyzePage() {
 
   return (
     <div className={styles.page}>
-      <img src={result.thumbnail} alt="" className={styles.thumbnail} />
-      <h1 className={styles.title}>{result.title}</h1>
+      {/* 上部：動画の情報と進み具合（スクロールしない） */}
+      <div className={styles.top}>
+        <img src={result.thumbnail} alt="" className={styles.thumbnail} />
+        <h1 className={styles.title}>{result.title}</h1>
 
-      {isAnalyzing && <ProgressBar progress={progress} label={STAGE_LABELS[stage]} />}
+        {isAnalyzing && <ProgressBar progress={progress} label={STAGE_LABELS[stage]} />}
 
-      {error && <p className={styles.error}>{error}</p>}
+        {error && <p className={styles.error}>{error}</p>}
+      </div>
 
-      {firstNote && !isAnalyzing && (
-        <>
-          <NoteInfo label="最初の音" pitch={firstNote.pitch} />
-          <NoteInfo label="三度下（短三度）" pitch={firstNote.pitch - 3} />
-          <NoteInfo label="三度下（長三度）" pitch={firstNote.pitch - 4} />
-        </>
-      )}
+      {/* 結果の一覧：ここだけスクロールし、下部のマイクエリアの裏側を通る */}
+      <div className={styles.results}>
+        {firstNote && !isAnalyzing && (
+          <>
+            {sungNote && <ComparisonCard sung={sungNote} originalMidi={firstNote.pitch} />}
+            <NoteInfo label="最初の音" pitch={firstNote.pitch} />
+            <NoteInfo label="三度下（短三度）" pitch={firstNote.pitch - 3} />
+            <NoteInfo label="三度下（長三度）" pitch={firstNote.pitch - 4} />
+          </>
+        )}
 
-      <Link to="/pitch" className={styles.back}>
-        戻る
-      </Link>
+        <Link to="/pitch" className={styles.back}>
+          戻る
+        </Link>
+      </div>
+
+      <RecordCompareDock
+        onRecorded={setSungNote}
+        hasRecorded={sungNote !== null}
+        videoPending={isAnalyzing}
+      />
     </div>
   );
 }

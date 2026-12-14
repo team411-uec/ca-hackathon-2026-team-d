@@ -1,0 +1,63 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--color-card);
+  color: var(--color-text-on-card);
+  /* 白い文字を明るい背景の上でも読みやすくする */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.label {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.headline {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.interval {
+  font-size: 1.75rem;
+  font-weight: normal;
+}
+
+.sub {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.compare {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.columnLabel {
+  font-size: 0.75rem;
+}
+
+.solfege {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.noteName {
+  font-size: 0.875rem;
+}
+
+.vs {
+  font-size: 1.25rem;
+}
