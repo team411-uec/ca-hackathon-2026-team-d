@@ -42,7 +42,7 @@ export function PitchPage() {
   return (
     <div className={styles.page}>
       <div className={styles.searchTitle}>
-        <h1>音出し</h1>
+        <h1>音取り</h1>
         <h2>歌いたい曲を検索</h2>
       </div>
       <div className={styles.searchRow}>
