@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import styles from "./PitchPage.module.css";
 import { useState } from "react";
 import searchIcon from "../assets/icons/searchIcon.svg";
@@ -75,10 +75,6 @@ export function PitchPage() {
           ))}
         </div>
       )}
-
-      <Link to="/" className={styles.back}>
-        トップへ戻る
-      </Link>
     </div>
   );
 }
