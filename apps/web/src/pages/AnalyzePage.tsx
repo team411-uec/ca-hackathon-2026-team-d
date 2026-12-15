@@ -5,6 +5,7 @@ import { type SearchResult } from "../lib/api";
 import { type Note as SungNote } from "../lib/notes";
 import styles from "./AnalyzePage.module.css";
 import { ComparisonCard } from "./analyze/ComparisonCard";
+import { NoteCatchScene } from "./analyze/NoteCatchScene";
 import { RecordCompareDock } from "./analyze/RecordCompareDock";
 
 type Progress =
@@ -198,6 +199,9 @@ export function AnalyzePage() {
         <Link to="/pitch" className={styles.back}>
           戻る
         </Link>
+
+        {/* 動画の処理を待つ間、音符が降ってきてマイクがキャッチするアニメーション */}
+        {isAnalyzing && <NoteCatchScene />}
       </div>
 
       <RecordCompareDock
