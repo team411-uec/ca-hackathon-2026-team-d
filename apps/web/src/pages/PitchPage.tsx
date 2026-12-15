@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import styles from "./PitchPage.module.css";
 import { useState } from "react";
 import searchIcon from "../assets/icons/searchIcon.svg";
@@ -42,7 +42,7 @@ export function PitchPage() {
   return (
     <div className={styles.page}>
       <div className={styles.searchTitle}>
-        <h1>音出し</h1>
+        <h1>音取り</h1>
         <h2>歌いたい曲を検索</h2>
       </div>
       <div className={styles.searchRow}>
@@ -75,10 +75,6 @@ export function PitchPage() {
           ))}
         </div>
       )}
-
-      <Link to="/" className={styles.back}>
-        トップへ戻る
-      </Link>
     </div>
   );
 }
