@@ -1,0 +1,52 @@
+/* 「戻る」の下の、残りの高さを使うエリア。音符と休符はこの中だけを落ちる */
+.scene {
+  position: relative;
+  flex: 1 0 200px;
+  overflow: hidden;
+}
+
+.symbol {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+/* 音符：薄紫と濃いめのオレンジ */
+.quarterNote,
+.sixteenthNote {
+  color: var(--color-header);
+}
+
+.eighthNote {
+  color: #e0b45a;
+}
+
+/* 休符：音符と見分けやすいよう、少し濃い紫 */
+.rest {
+  color: #a58bab;
+}
+
+/* マイクを左右に動かす箱。位置と傾きは JavaScript で毎フレーム書き換える */
+.micMover {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform-origin: 50% 100%;
+  line-height: 0;
+}
+
+/* マイクのイラスト。キャッチするたびに、足元を基準にぽよんと大きさが変わる */
+.mic {
+  transform: scale(var(--scale, 1));
+  transform-origin: 50% 100%;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.micFill {
+  fill: var(--color-header);
+}
+
+.micStroke {
+  stroke: var(--color-header);
+}

@@ -46,7 +46,7 @@ async function fetchPcmOnce(
     "yt-dlp",
     [
       "-f",
-      "bestaudio[ext=webm]/ba/b",
+      "ba/b",
       "-o",
       "-",
       "--quiet",
@@ -65,8 +65,6 @@ async function fetchPcmOnce(
     [
       "-loglevel",
       "error",
-      "-f",
-      "webm",
       "-i",
       "pipe:0",
       "-f",
