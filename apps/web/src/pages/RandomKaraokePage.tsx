@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { motion, useReducedMotion, type Transition } from "motion/react";
+import { Header } from "../components/layout/Header";
 import {
   BaseAndTray,
   DRUM_LEFT,
@@ -9,7 +10,8 @@ import {
   Stand,
 } from "../components/random-karaoke/GachaMachine";
 import { TOPICS } from "../components/random-karaoke/topics";
-import "./RandomKaraokePage.css";
+import { TopicsEditView } from "../components/random-karaoke/TopicsEditView";
+import styles from "./RandomKaraokePage.module.css";
 
 /* ---- Timeline values copied from Figma motion data ---- */
 // Scene 1 (node 46:29), 2s originally; 2 rotations at 1.3x speed => 40/13 s
@@ -51,115 +53,154 @@ const TEXT_TRANSITION: Transition = {
 
 type Phase = "idle" | "spin" | "reveal";
 
-const pick = () => Math.floor(Math.random() * TOPICS.length);
+const pick = (length: number) => Math.floor(Math.random() * length);
 
 export function RandomKaraokePage() {
   const reduce = useReducedMotion();
   const [run, setRun] = useState(0);
-  const [topicIndex, setTopicIndex] = useState(pick);
+  const [topicIndex, setTopicIndex] = useState(() => pick(TOPICS.length));
   const [phase, setPhase] = useState<Phase>(reduce ? "reveal" : "idle");
-  const topic = TOPICS[topicIndex];
+  const [view, setView] = useState<"machine" | "topics">("machine");
+  const [topics, setTopics] = useState([...TOPICS]);
+  const topic = topics[topicIndex];
 
   const replay = useCallback(() => {
-    setTopicIndex(pick());
+    setTopicIndex(pick(topics.length));
+    setView("machine");
     setPhase(reduce ? "reveal" : "spin");
     setRun((n) => n + 1);
-  }, [reduce]);
+  }, [reduce, topics.length]);
 
   const spinning = phase === "spin";
   const revealed = phase === "reveal";
 
   return (
-    <div className="random-karaoke-viewport">
-      <main className="stage" key={run}>
-        <header className="app-bar">ハモカラ</header>
-        <h1 className="title">ランダムカラオケ</h1>
-        <p className="subtitle">ランダムなお題で歌おう</p>
+    <>
+      <Header />
+      <div className={styles.viewport}>
+        <main className={styles.stage} key={run}>
+          <h1 className={styles.title}>ランダムカラオケ</h1>
+          <p className={styles.subtitle}>ランダムなお題で歌おう</p>
 
-        <button type="button" className="draw-button" onClick={replay} disabled={spinning}>
-          お題を決める
-        </button>
+          {view === "machine" && (
+            <div className={styles.buttonRow}>
+              <button
+                type="button"
+                className={styles.drawButton}
+                onClick={replay}
+                disabled={spinning}
+              >
+                お題を決める
+              </button>
+              <button
+                type="button"
+                className={styles.editButton}
+                onClick={() => setView("topics")}
+                disabled={spinning}
+              >
+                お題を変更
+              </button>
+            </div>
+          )}
 
-        <div className="machine" aria-label="ガラポン">
-          <Stand />
+          {view === "machine" && (
+            <>
+              <div className={styles.machine} aria-label="ガラポン">
+                <Stand />
 
-          <motion.div
-            className="ball"
-            style={{
-              left: BALL_BASE.left,
-              top: BALL_BASE.top,
-              width: BALL_BASE.size,
-              height: BALL_BASE.size,
-              background: topic.color,
-              zIndex: revealed ? 2 : 0,
-            }}
-            initial={
-              revealed
-                ? { ...BALL_REST, width: BALL_BASE.size, height: BALL_BASE.size }
-                : { x: BALL_SPIN.x[0], y: BALL_SPIN.y[0] }
-            }
-            animate={
-              revealed
-                ? reduce
-                  ? { ...BALL_REVEAL_TO, width: BALL_REVEAL_SIZE, height: BALL_REVEAL_SIZE }
-                  : {
-                      x: [BALL_REST.x, BALL_REVEAL_TO.x, BALL_REVEAL_TO.x],
-                      y: [BALL_REST.y, BALL_REVEAL_TO.y, BALL_REVEAL_TO.y],
-                      width: [BALL_BASE.size, BALL_REVEAL_SIZE, BALL_REVEAL_SIZE],
-                      height: [BALL_BASE.size, BALL_REVEAL_SIZE, BALL_REVEAL_SIZE],
-                    }
-                : spinning
-                  ? BALL_SPIN
-                  : { x: BALL_SPIN.x[0], y: BALL_SPIN.y[0] }
-            }
-            transition={
-              revealed
-                ? { duration: REVEAL_DURATION, times: [0, 0.3042, 1], ease: "linear" }
-                : { duration: BALL_DURATION, delay: BALL_DELAY, times: BALL_TIMES, ease: "linear" }
-            }
-          />
+                <motion.div
+                  className={styles.ball}
+                  style={{
+                    left: BALL_BASE.left,
+                    top: BALL_BASE.top,
+                    width: BALL_BASE.size,
+                    height: BALL_BASE.size,
+                    background: topic.color,
+                    zIndex: revealed ? 2 : 0,
+                  }}
+                  initial={
+                    revealed
+                      ? { ...BALL_REST, width: BALL_BASE.size, height: BALL_BASE.size }
+                      : { x: BALL_SPIN.x[0], y: BALL_SPIN.y[0] }
+                  }
+                  animate={
+                    revealed
+                      ? reduce
+                        ? { ...BALL_REVEAL_TO, width: BALL_REVEAL_SIZE, height: BALL_REVEAL_SIZE }
+                        : {
+                            x: [BALL_REST.x, BALL_REVEAL_TO.x, BALL_REVEAL_TO.x],
+                            y: [BALL_REST.y, BALL_REVEAL_TO.y, BALL_REVEAL_TO.y],
+                            width: [BALL_BASE.size, BALL_REVEAL_SIZE, BALL_REVEAL_SIZE],
+                            height: [BALL_BASE.size, BALL_REVEAL_SIZE, BALL_REVEAL_SIZE],
+                          }
+                      : spinning
+                        ? BALL_SPIN
+                        : { x: BALL_SPIN.x[0], y: BALL_SPIN.y[0] }
+                  }
+                  transition={
+                    revealed
+                      ? { duration: REVEAL_DURATION, times: [0, 0.3042, 1], ease: "linear" }
+                      : {
+                          duration: BALL_DURATION,
+                          delay: BALL_DELAY,
+                          times: BALL_TIMES,
+                          ease: "linear",
+                        }
+                  }
+                />
 
-          <motion.div
-            className="drum"
-            style={{
-              left: DRUM_LEFT,
-              top: DRUM_TOP,
-              width: DRUM_SIZE,
-              height: DRUM_SIZE,
-              zIndex: 1,
-            }}
-            initial={{ rotate: 0 }}
-            animate={spinning && !reduce ? DRUM_ROTATE : { rotate: 0 }}
-            transition={spinning && !reduce ? DRUM_TRANSITION : { duration: 0 }}
-            onAnimationComplete={() => {
-              if (phase === "spin") setPhase("reveal");
-            }}
-          >
-            <Drum />
-          </motion.div>
+                <motion.div
+                  className={styles.drum}
+                  style={{
+                    left: DRUM_LEFT,
+                    top: DRUM_TOP,
+                    width: DRUM_SIZE,
+                    height: DRUM_SIZE,
+                    zIndex: 1,
+                  }}
+                  initial={{ rotate: 0 }}
+                  animate={spinning && !reduce ? DRUM_ROTATE : { rotate: 0 }}
+                  transition={spinning && !reduce ? DRUM_TRANSITION : { duration: 0 }}
+                  onAnimationComplete={() => {
+                    if (phase === "spin") setPhase("reveal");
+                  }}
+                >
+                  <Drum />
+                </motion.div>
 
-          <BaseAndTray />
+                <BaseAndTray />
 
-          <motion.p
-            className="result"
-            aria-live="polite"
-            initial={{ opacity: 0 }}
-            animate={revealed ? (reduce ? { opacity: 1 } : TEXT_REVEAL) : { opacity: 0 }}
-            transition={revealed && !reduce ? TEXT_TRANSITION : { duration: 0 }}
-          >
-            {topic.label}
-          </motion.p>
-        </div>
+                <motion.p
+                  className={styles.result}
+                  aria-live="polite"
+                  initial={{ opacity: 0 }}
+                  animate={revealed ? (reduce ? { opacity: 1 } : TEXT_REVEAL) : { opacity: 0 }}
+                  transition={revealed && !reduce ? TEXT_TRANSITION : { duration: 0 }}
+                >
+                  {topic.label}
+                </motion.p>
+              </div>
 
-        <ul className="topics">
-          {TOPICS.map((t) => (
-            <li key={t.id}>
-              <span className="dot" style={{ background: t.color }} />
-              {t.label}
-            </li>
-          ))}
-        </ul>
-      </main>
-    </div>
+              <ul className={styles.topics}>
+                {topics.map((t) => (
+                  <li key={t.id} className={styles.topicItem}>
+                    <span className={styles.dot} style={{ background: t.color }} />
+                    {t.label}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {view === "topics" && (
+            <TopicsEditView
+              topics={topics}
+              setTopics={setTopics}
+              onBack={() => setView("machine")}
+            />
+          )}
+        </main>
+      </div>
+    </>
   );
 }

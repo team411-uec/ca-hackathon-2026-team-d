@@ -1,4 +1,4 @@
-.random-karaoke-viewport {
+.viewport {
   --base: #fff7ec;
   --font: #d4c2db;
   --acsent: #fcd68e;
@@ -20,7 +20,7 @@
   font-family: "LXGW Marker Gothic", sans-serif;
 }
 
-.app-bar {
+.appBar {
   position: absolute;
   inset: 0 0 auto;
   height: 55px;
@@ -54,12 +54,19 @@
   width: 321px;
 }
 
-.draw-button {
+.buttonRow {
   position: absolute;
   top: 168px;
-  left: 95px;
-  z-index: 10;
-  width: 200px;
+  left: 75px;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+  width: 240px;
+}
+
+.drawButton,
+.editButton {
+  flex: 1;
   height: 40px;
   padding: 0;
   border: 0;
@@ -67,18 +74,20 @@
   background: var(--acsent);
   color: var(--base);
   font: inherit;
-  font-size: 20px;
+  font-size: 16px;
   line-height: normal;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-.draw-button:disabled {
+.drawButton:disabled,
+.editButton:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.draw-button:focus-visible {
+.drawButton:focus-visible,
+.editButton:focus-visible {
   outline: 2px solid var(--font);
   outline-offset: 2px;
 }
@@ -132,7 +141,7 @@
   list-style: none;
 }
 
-.topics li {
+.topicItem {
   display: flex;
   align-items: flex-start;
   gap: 19px;
