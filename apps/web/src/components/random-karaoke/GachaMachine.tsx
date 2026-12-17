@@ -66,7 +66,7 @@ export function BaseAndTray() {
         height={8}
         viewBox="0 0 85 8"
       >
-        <polygon points="0,0 85,0 42.5,8" fill="#d9d9d9" />
+        <polygon points="0,0 85,0 65,8 20,8" fill="#d9d9d9" />
       </svg>
     </>
   );
