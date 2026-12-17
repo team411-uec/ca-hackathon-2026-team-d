@@ -9,7 +9,7 @@ export function HomePage() {
     <div className={styles.page}>
       <MenuCard to="/pitch" label="音取り" icon={musicNotes} />
       <MenuCard to="/pitch-check" label="ピッチ確認" icon={trebleClef} reverse />
-      <MenuCard to="/karaoke" label="カラオケ" icon={karaoke} />
+      <MenuCard to="/karaoke" label="ランダムカラオケ" icon={karaoke} />
     </div>
   );
 }

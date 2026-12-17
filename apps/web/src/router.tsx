@@ -5,6 +5,7 @@ import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { PitchCheckPage } from "./pages/pitch-check/PitchCheckPage";
 import { PitchPage } from "./pages/PitchPage";
+import { RandomKaraokePage } from "./pages/RandomKaraokePage";
 
 export const router = createBrowserRouter([
   {
@@ -19,4 +20,5 @@ export const router = createBrowserRouter([
       { path: "*", element: <NotFoundPage /> },
     ],
   },
+  { path: "/karaoke", element: <RandomKaraokePage /> },
 ]);

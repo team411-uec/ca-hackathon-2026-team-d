@@ -1,0 +1,125 @@
+.random-karaoke-viewport {
+  --base: #fff7ec;
+  --font: #d4c2db;
+  --acsent: #fcd68e;
+  display: flex;
+  min-height: 100vh;
+  justify-content: center;
+  overflow-x: hidden;
+  background: #e9e4ee;
+}
+
+.stage {
+  position: relative;
+  flex: none;
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  background: var(--base);
+  color: var(--font);
+  font-family: "LXGW Marker Gothic", sans-serif;
+}
+
+.app-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 55px;
+  padding: 4px 13px;
+  background: var(--font);
+  color: var(--base);
+  font-size: 32px;
+  line-height: normal;
+}
+
+.title,
+.subtitle {
+  position: absolute;
+  margin: 0;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: normal;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.title {
+  top: 72px;
+  left: 73px;
+  width: 243px;
+}
+
+.subtitle {
+  top: 126px;
+  left: 34px;
+  width: 321px;
+}
+
+.machine {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.machine:focus-visible {
+  outline: 2px solid var(--font);
+  outline-offset: -4px;
+}
+
+.ball {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.drum {
+  position: absolute;
+  transform-origin: 50% 50%;
+}
+
+.result {
+  position: absolute;
+  top: 332px;
+  left: 39px;
+  z-index: 3;
+  width: 316px;
+  margin: 0;
+  color: var(--base);
+  font-size: 36px;
+  line-height: normal;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.topics {
+  position: absolute;
+  top: 534px;
+  left: 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  line-height: normal;
+  list-style: none;
+}
+
+.topics li {
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+  height: 23px;
+}
+
+.dot {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+}
