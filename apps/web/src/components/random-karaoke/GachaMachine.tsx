@@ -19,10 +19,13 @@ export function Stand() {
       aria-hidden
       style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}
       width={390}
-      height={460}
-      viewBox="0 0 390 460"
+      height={520}
+      viewBox="0 0 390 520"
     >
-      <polygon points="166.5,322 127,474 206,474" fill="#d9d9d9" />
+      <g transform="translate(-15 0)">
+        <polygon points="166.5,322 127,472 157,472 180,322" fill="#d9d9d9" />
+        <polygon points="180,322 206,472 236,472 193,322" fill="#d9d9d9" />
+      </g>
     </svg>
   );
 }
