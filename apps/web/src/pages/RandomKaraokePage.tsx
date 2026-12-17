@@ -12,16 +12,16 @@ import { TOPICS } from "../components/random-karaoke/topics";
 import "./RandomKaraokePage.css";
 
 /* ---- Timeline values copied from Figma motion data ---- */
-// Scene 1 (node 46:29), 2s
-const SPIN_DURATION = 2;
-const DRUM_ROTATE = { rotate: [0, 360, 360] };
+// Scene 1 (node 46:29), 2s originally; 2 rotations at 1.3x speed => 40/13 s
+const SPIN_DURATION = 40 / 13;
+const DRUM_ROTATE = { rotate: [0, 720, 720] };
 const DRUM_TRANSITION: Transition = {
   duration: SPIN_DURATION,
   times: [0, 0.6986, 1],
   ease: [[0.5, 0, 0.5, 1], "linear"],
 };
 
-const BALL_BASE = { left: 246, top: 323, size: 15 }; // 233+13, 143+180
+const BALL_BASE = { left: 246, top: 353, size: 15 }; // 233+13, 173+180
 const BALL_TIMES = [0, 0.212, 0.5516, 0.8146, 1];
 const BALL_SPIN = {
   x: [-7, -7, 0, 37.582, 37.582],
@@ -29,10 +29,19 @@ const BALL_SPIN = {
 };
 const BALL_REST = { x: 37.582, y: 105.051 };
 
-// Scene 2 (node 61:256), 2s. Ball grows to 351px centred around (194.5, 348.5).
+// Scene 2 (node 61:256), 2s. Ball grows to 351px centred around (194.5, 378.5).
 const REVEAL_DURATION = 2;
-const BALL_REVEAL_SIZE = 351;
-const BALL_REVEAL_TO = { x: 19 - BALL_BASE.left, y: 173 - BALL_BASE.top };
+const BALL_DURATION = 2;
+const BALL_EMERGE_AT = 0.76; // 球が六角形の外に出始める時間の割合(目測)
+const DRUM_STOP = SPIN_DURATION * 0.6986; // ドラムが回り終わる時刻(約2.15秒)
+const EMERGE_LEAD = 0.1; // 回り終わる何秒前に球を出すか
+const BALL_DELAY = Math.max(0, DRUM_STOP - EMERGE_LEAD - BALL_DURATION * BALL_EMERGE_AT); // 約0.33秒
+const BALL_REVEAL_SIZE = 351 * 0.95;
+const BALL_REVEAL_CENTER = { x: 194.5, y: 378.5 };
+const BALL_REVEAL_TO = {
+  x: BALL_REVEAL_CENTER.x - BALL_REVEAL_SIZE / 2 - BALL_BASE.left,
+  y: BALL_REVEAL_CENTER.y - BALL_REVEAL_SIZE / 2 - BALL_BASE.top,
+};
 const TEXT_REVEAL = { opacity: [0, 0, 1, 1] };
 const TEXT_TRANSITION: Transition = {
   duration: REVEAL_DURATION,
@@ -40,7 +49,7 @@ const TEXT_TRANSITION: Transition = {
   ease: ["linear", [0.5, 0, 0.5, 1], "linear"],
 };
 
-type Phase = "spin" | "reveal";
+type Phase = "idle" | "spin" | "reveal";
 
 const pick = () => Math.floor(Math.random() * TOPICS.length);
 
@@ -48,7 +57,7 @@ export function RandomKaraokePage() {
   const reduce = useReducedMotion();
   const [run, setRun] = useState(0);
   const [topicIndex, setTopicIndex] = useState(pick);
-  const [phase, setPhase] = useState<Phase>(reduce ? "reveal" : "spin");
+  const [phase, setPhase] = useState<Phase>(reduce ? "reveal" : "idle");
   const topic = TOPICS[topicIndex];
 
   const replay = useCallback(() => {
@@ -57,6 +66,7 @@ export function RandomKaraokePage() {
     setRun((n) => n + 1);
   }, [reduce]);
 
+  const spinning = phase === "spin";
   const revealed = phase === "reveal";
 
   return (
@@ -66,12 +76,11 @@ export function RandomKaraokePage() {
         <h1 className="title">ランダムカラオケ</h1>
         <p className="subtitle">ランダムなお題で歌おう</p>
 
-        <button
-          type="button"
-          className="machine"
-          onClick={replay}
-          aria-label="もう一度ガラポンを回す"
-        >
+        <button type="button" className="draw-button" onClick={replay} disabled={spinning}>
+          お題を決める
+        </button>
+
+        <div className="machine" aria-label="ガラポン">
           <Stand />
 
           <motion.div
@@ -99,12 +108,14 @@ export function RandomKaraokePage() {
                       width: [BALL_BASE.size, BALL_REVEAL_SIZE, BALL_REVEAL_SIZE],
                       height: [BALL_BASE.size, BALL_REVEAL_SIZE, BALL_REVEAL_SIZE],
                     }
-                : BALL_SPIN
+                : spinning
+                  ? BALL_SPIN
+                  : { x: BALL_SPIN.x[0], y: BALL_SPIN.y[0] }
             }
             transition={
               revealed
                 ? { duration: REVEAL_DURATION, times: [0, 0.3042, 1], ease: "linear" }
-                : { duration: SPIN_DURATION, times: BALL_TIMES, ease: "linear" }
+                : { duration: BALL_DURATION, delay: BALL_DELAY, times: BALL_TIMES, ease: "linear" }
             }
           />
 
@@ -118,10 +129,10 @@ export function RandomKaraokePage() {
               zIndex: 1,
             }}
             initial={{ rotate: 0 }}
-            animate={revealed || reduce ? { rotate: 0 } : DRUM_ROTATE}
-            transition={revealed || reduce ? { duration: 0 } : DRUM_TRANSITION}
+            animate={spinning && !reduce ? DRUM_ROTATE : { rotate: 0 }}
+            transition={spinning && !reduce ? DRUM_TRANSITION : { duration: 0 }}
             onAnimationComplete={() => {
-              if (!revealed) setPhase("reveal");
+              if (phase === "spin") setPhase("reveal");
             }}
           >
             <Drum />
@@ -138,7 +149,7 @@ export function RandomKaraokePage() {
           >
             {topic.label}
           </motion.p>
-        </button>
+        </div>
 
         <ul className="topics">
           {TOPICS.map((t) => (

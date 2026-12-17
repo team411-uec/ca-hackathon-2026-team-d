@@ -10,7 +10,7 @@
 
 export const DRUM_SIZE = 307.593;
 export const DRUM_LEFT = 13.64; // 13 + 0.64
-export const DRUM_TOP = 173.64; // 180 - 6.36
+export const DRUM_TOP = 203.64; // 210 - 6.36
 
 /** Triangle stand, drawn behind the drum. */
 export function Stand() {
@@ -22,7 +22,7 @@ export function Stand() {
       height={460}
       viewBox="0 0 390 460"
     >
-      <polygon points="166.5,292 127,444 206,444" fill="#d9d9d9" />
+      <polygon points="166.5,322 127,474 206,474" fill="#d9d9d9" />
     </svg>
   );
 }
@@ -50,7 +50,7 @@ export function BaseAndTray() {
         style={{
           position: "absolute",
           left: 55,
-          top: 442,
+          top: 472,
           width: 321,
           height: 12,
           background: "var(--acsent)",
@@ -58,7 +58,7 @@ export function BaseAndTray() {
       />
       <svg
         aria-hidden
-        style={{ position: "absolute", left: 244, top: 434, pointerEvents: "none" }}
+        style={{ position: "absolute", left: 244, top: 464, pointerEvents: "none" }}
         width={85}
         height={8}
         viewBox="0 0 85 8"

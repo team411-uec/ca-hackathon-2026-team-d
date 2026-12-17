@@ -54,6 +54,35 @@
   width: 321px;
 }
 
+.draw-button {
+  position: absolute;
+  top: 168px;
+  left: 95px;
+  z-index: 10;
+  width: 200px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--acsent);
+  color: var(--base);
+  font: inherit;
+  font-size: 20px;
+  line-height: normal;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.draw-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.draw-button:focus-visible {
+  outline: 2px solid var(--font);
+  outline-offset: 2px;
+}
+
 .machine {
   position: absolute;
   inset: 0;
@@ -62,13 +91,7 @@
   background: none;
   color: inherit;
   font: inherit;
-  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-}
-
-.machine:focus-visible {
-  outline: 2px solid var(--font);
-  outline-offset: -4px;
 }
 
 .ball {
@@ -83,7 +106,7 @@
 
 .result {
   position: absolute;
-  top: 332px;
+  top: 362px;
   left: 39px;
   z-index: 3;
   width: 316px;
@@ -92,13 +115,12 @@
   font-size: 36px;
   line-height: normal;
   text-align: center;
-  white-space: nowrap;
   opacity: 0;
 }
 
 .topics {
   position: absolute;
-  top: 534px;
+  top: 594px;
   left: 68px;
   display: flex;
   flex-direction: column;
@@ -114,7 +136,7 @@
   display: flex;
   align-items: flex-start;
   gap: 19px;
-  height: 23px;
+  min-height: 23px;
 }
 
 .dot {
