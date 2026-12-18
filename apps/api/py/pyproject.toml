@@ -2,9 +2,16 @@
 name = "api-py"
 version = "0.0.0"
 requires-python = ">=3.12,<3.14"
-# torch/torchvision は、下の Linux 用の取得元を効かせるためだけに書いている（sources は直接の依存にしか効かない）。
+# torch/torchvision/torchaudio は、下の Linux 用の取得元を効かせるためだけに書いている（sources は直接の依存にしか効かない）。
 # audioread: audio-separator が import するのに依存として宣言していない（librosa 1.0 の依存から外れた）。
-dependencies = ["audio-separator[cpu]==0.49.*", "torch", "torchvision", "audioread"]
+dependencies = [
+  "audio-separator[cpu]==0.49.*",
+  "torch",
+  "torchvision",
+  "torchaudio",
+  "torchfcpe",
+  "audioread",
+]
 
 # Linux では CPU 版の torch を使う。PyPI の標準の wheel は CUDA を同梱していて数 GB ある。
 [[tool.uv.index]]
@@ -15,3 +22,4 @@ explicit = true
 [tool.uv.sources]
 torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchaudio = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
