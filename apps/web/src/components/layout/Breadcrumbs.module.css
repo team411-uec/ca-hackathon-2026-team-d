@@ -1,10 +1,13 @@
 .breadcrumbs {
-  position: relative;
+  position: sticky;
+  top: var(--header-height);
+  z-index: 9;
   display: flex;
   align-items: center;
   height: var(--breadcrumb-height);
   padding: 0 12px;
   overflow-x: auto;
+  pointer-events: none;
 }
 
 /* 音符と文字が並んでいる範囲だけの幅になる箱 */
@@ -13,6 +16,8 @@
   flex-shrink: 0;
   width: max-content;
   height: 100%;
+  background: var(--color-bg);
+  pointer-events: auto;
 }
 
 /* 五線譜。線は 6px おきに 5 本。左右の端は小節線。目立たないようテーマのオレンジで引く */
