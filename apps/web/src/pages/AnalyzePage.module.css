@@ -15,19 +15,24 @@
   padding: 24px 24px 8px;
 }
 
-/*
- * 結果の一覧。ここだけスクロールし、下部に固定したマイクエリア（RecordCompareDock）の裏側を通る。
- * 最後の項目までマイクエリアの上に出せるよう、下にマイクエリアの高さ分の余白を取る。
- */
+/* 結果の一覧。ここだけスクロールする */
 .results {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
   gap: 12px;
   min-height: 0;
-  padding: 8px 24px calc(190px + env(safe-area-inset-bottom));
+  padding: 8px 24px calc(16px + env(safe-area-inset-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+/*
+ * 解析後、下部に固定したマイクエリア（RecordCompareDock）を出しているとき。
+ * 一覧はマイクエリアの裏側を通るので、最後の項目までマイクエリアの上に出せるよう、下にその高さ分の余白を取る。
+ */
+.results.withDock {
+  padding-bottom: calc(190px + env(safe-area-inset-bottom));
 }
 
 .results > * {
