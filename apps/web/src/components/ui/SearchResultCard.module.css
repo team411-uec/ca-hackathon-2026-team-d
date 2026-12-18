@@ -33,4 +33,5 @@
   font-size: 28px;
   color: #111;
   line-height: 1.2;
+  overflow-wrap: anywhere;
 }
