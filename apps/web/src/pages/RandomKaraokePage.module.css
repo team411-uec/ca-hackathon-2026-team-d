@@ -1,0 +1,156 @@
+.viewport {
+  --base: #fff7ec;
+  --font: #d4c2db;
+  --acsent: #fcd68e;
+  display: flex;
+  min-height: 100vh;
+  justify-content: center;
+  overflow-x: hidden;
+  background: #e9e4ee;
+}
+
+.stage {
+  position: relative;
+  flex: none;
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  background: var(--base);
+  color: var(--font);
+  font-family: "LXGW Marker Gothic", sans-serif;
+}
+
+.appBar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 55px;
+  padding: 4px 13px;
+  background: var(--font);
+  color: var(--base);
+  font-size: 32px;
+  line-height: normal;
+}
+
+.title,
+.subtitle {
+  position: absolute;
+  margin: 0;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: normal;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.title {
+  top: 72px;
+  left: 73px;
+  width: 243px;
+}
+
+.subtitle {
+  top: 126px;
+  left: 34px;
+  width: 321px;
+}
+
+.buttonRow {
+  position: absolute;
+  top: 168px;
+  left: 75px;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+  width: 240px;
+}
+
+.drawButton,
+.editButton {
+  flex: 1;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--acsent);
+  color: var(--base);
+  font: inherit;
+  font-size: 16px;
+  line-height: normal;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.drawButton:disabled,
+.editButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.drawButton:focus-visible,
+.editButton:focus-visible {
+  outline: 2px solid var(--font);
+  outline-offset: 2px;
+}
+
+.machine {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ball {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.drum {
+  position: absolute;
+  transform-origin: 50% 50%;
+}
+
+.result {
+  position: absolute;
+  top: 362px;
+  left: 39px;
+  z-index: 3;
+  width: 316px;
+  margin: 0;
+  color: var(--base);
+  font-size: 36px;
+  line-height: normal;
+  text-align: center;
+  opacity: 0;
+}
+
+.topics {
+  position: absolute;
+  top: 564px;
+  left: 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  line-height: normal;
+  list-style: none;
+}
+
+.topicItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+  min-height: 23px;
+}
+
+.dot {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+}

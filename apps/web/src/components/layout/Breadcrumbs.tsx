@@ -8,7 +8,6 @@ const LABELS: Record<string, string> = {
   "/pitch": "音取り",
   "/pitch/analyze": "解析",
   "/pitch-check": "ピッチ確認",
-  "/karaoke": "カラオケ",
 };
 
 const NOT_FOUND_LABEL = "ページが見つかりません";

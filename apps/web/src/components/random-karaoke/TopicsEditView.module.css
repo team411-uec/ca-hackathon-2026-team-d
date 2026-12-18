@@ -1,0 +1,79 @@
+.view {
+  position: absolute;
+  inset: 55px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px;
+  background: var(--base);
+  color: var(--font);
+  font-family: "LXGW Marker Gothic", sans-serif;
+}
+
+.title {
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: normal;
+  text-align: center;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 350px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dot {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+}
+
+.input {
+  flex: 1;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--font);
+  border-radius: 8px;
+  background: var(--base);
+  color: var(--font);
+  font: inherit;
+  font-size: 18px;
+}
+
+.input:focus {
+  outline: 2px solid var(--acsent);
+  outline-offset: 2px;
+}
+
+.backButton {
+  margin-top: 32px;
+  width: 200px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--acsent);
+  color: var(--base);
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.backButton:focus-visible {
+  outline: 2px solid var(--font);
+  outline-offset: 2px;
+}
