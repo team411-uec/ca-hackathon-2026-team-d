@@ -186,7 +186,7 @@ export function AnalyzePage() {
       </div>
 
       {/* 結果の一覧：ここだけスクロールし、下部のマイクエリアの裏側を通る */}
-      <div className={styles.results}>
+      <div className={`${styles.results} ${isAnalyzing ? "" : styles.withDock}`}>
         {firstNote && !isAnalyzing && (
           <>
             {sungNote && <ComparisonCard sung={sungNote} originalMidi={firstNote.pitch} />}
@@ -204,11 +204,18 @@ export function AnalyzePage() {
         {isAnalyzing && <NoteCatchScene />}
       </div>
 
-      <RecordCompareDock
-        onRecorded={setSungNote}
-        hasRecorded={sungNote !== null}
-        videoPending={isAnalyzing}
-      />
+      {/*
+        マイクエリアは解析が終わってから出す。
+        解析中に出すと、小さい画面（iPhone 13 など）では待ち時間のアニメーションが
+        マイクエリアの分だけ押し出され、スクロールしないと見えなくなるため。
+      */}
+      {!isAnalyzing && (
+        <RecordCompareDock
+          onRecorded={setSungNote}
+          hasRecorded={sungNote !== null}
+          videoPending={isAnalyzing}
+        />
+      )}
     </div>
   );
 }
