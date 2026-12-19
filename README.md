@@ -1,6 +1,6 @@
 # ハモカラ
 
-[![デモ動画のサムネイル](./images/demo-thumb.jpg)](https://youtu.be/CK-U7-1yNzI)
+[![デモ動画のサムネイル](./images/demo-thumb.png)](https://youtu.be/CK-U7-1yNzI)
 https://youtu.be/CK-U7-1yNzI
 
 > **Webアプリ**: https://hamokara.pages.dev
