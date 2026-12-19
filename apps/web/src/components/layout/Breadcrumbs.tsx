@@ -8,6 +8,7 @@ const LABELS: Record<string, string> = {
   "/pitch": "音取り",
   "/pitch/analyze": "解析",
   "/pitch-check": "ピッチ確認",
+  "/karaoke": "ランダムカラオケ",
 };
 
 const NOT_FOUND_LABEL = "ページが見つかりません";
@@ -38,6 +39,7 @@ export function Breadcrumbs() {
       {/* 五線譜は、音符と文字が並んでいる範囲（この箱の幅）にだけ引く */}
       <div className={styles.score}>
         <div className={styles.staff} aria-hidden="true" />
+        <span className={styles.clef} aria-hidden="true" />
         <ol className={styles.list}>
           {crumbs.map((crumb, index) => {
             const isCurrent = index === crumbs.length - 1;

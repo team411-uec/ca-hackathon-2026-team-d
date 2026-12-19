@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { motion, useReducedMotion, type Transition } from "motion/react";
+import { Breadcrumbs } from "../components/layout/Breadcrumbs";
 import { Header } from "../components/layout/Header";
 import {
   BaseAndTray,
@@ -51,6 +52,10 @@ const TEXT_TRANSITION: Transition = {
   ease: ["linear", [0.5, 0, 0.5, 1], "linear"],
 };
 
+// iPhone では、画面に触るまでアニメーションが始まらないことがある。
+// onUpdate を渡すと motion がブラウザ任せ(WAAPI)にせず 1 コマずつ描くので、それを避けられる
+const drawEveryFrame = () => {};
+
 type Phase = "idle" | "spin" | "reveal";
 
 const pick = (length: number) => Math.floor(Math.random() * length);
@@ -77,6 +82,7 @@ export function RandomKaraokePage() {
   return (
     <>
       <Header />
+      <Breadcrumbs />
       <div className={styles.viewport}>
         <main className={styles.stage} key={run}>
           <h1 className={styles.title}>ランダムカラオケ</h1>
@@ -110,6 +116,7 @@ export function RandomKaraokePage() {
 
                 <motion.div
                   className={styles.ball}
+                  onUpdate={drawEveryFrame}
                   style={{
                     left: BALL_BASE.left,
                     top: BALL_BASE.top,
@@ -151,6 +158,7 @@ export function RandomKaraokePage() {
 
                 <motion.div
                   className={styles.drum}
+                  onUpdate={drawEveryFrame}
                   style={{
                     left: DRUM_LEFT,
                     top: DRUM_TOP,
@@ -172,6 +180,7 @@ export function RandomKaraokePage() {
 
                 <motion.p
                   className={styles.result}
+                  onUpdate={drawEveryFrame}
                   aria-live="polite"
                   initial={{ opacity: 0 }}
                   animate={revealed ? (reduce ? { opacity: 1 } : TEXT_REVEAL) : { opacity: 0 }}

@@ -13,14 +13,15 @@
 /* 音符と文字が並んでいる範囲だけの幅になる箱 */
 .score {
   position: relative;
+  display: flex;
+  align-items: center;
   flex-shrink: 0;
   width: max-content;
   height: 100%;
-  background: var(--color-bg);
   pointer-events: auto;
 }
 
-/* 五線譜。線は 6px おきに 5 本。左右の端は小節線。目立たないようテーマのオレンジで引く */
+/* 五線譜。線は 6px おきに 5 本。右端は終止線（細線と太線の 2 本）。目立たないようテーマのオレンジで引く */
 .staff {
   position: absolute;
   top: 50%;
@@ -29,8 +30,36 @@
   height: 25px;
   border-right: 3px solid var(--color-card);
   border-left: 1px solid var(--color-card);
-  background: repeating-linear-gradient(to bottom, var(--color-card) 0 1px, transparent 1px 6px);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--color-card) 0 1px,
+    var(--color-bg) 1px 6px
+  );
   transform: translateY(-50%);
+}
+
+/* 終止線の細いほう。太いほうは .staff の右の枠線 */
+.staff::after {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-card);
+  content: "";
+}
+
+/* ト音記号。ホームのカードと同じアイコンの形を、音符と同じ色で塗る。
+   渦の中心がソの線（下から 2 本目）に重なるよう 1.5px 下げる */
+.clef {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 40px;
+  margin-left: 6px;
+  background: var(--color-header);
+  mask: url("../../assets/icons/treble-clef.svg") center / contain no-repeat;
+  transform: translateY(1.5px);
 }
 
 .list {
@@ -40,7 +69,7 @@
   gap: 10px;
   height: 100%;
   margin: 0;
-  padding: 0 10px;
+  padding: 0 14px 0 8px;
   list-style: none;
 }
 
