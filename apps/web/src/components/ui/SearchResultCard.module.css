@@ -1,13 +1,12 @@
 .card {
   display: flex;
-  align-items: center;
-  gap: 18px;
+  flex-direction: column;
+  gap: 10px;
   width: 100%;
   max-width: 314px;
-  min-height: 126px;
   box-sizing: border-box;
   margin: 0 auto;
-  padding: 18px;
+  padding: 14px;
   border: 1px solid #d9c4e3;
   border-radius: 11px;
   background: #fff7ec;
@@ -21,16 +20,22 @@
 }
 
 .thumbnail {
-  width: 138px;
-  height: 81px;
-  flex: 0 0 138px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
   object-fit: cover;
   background: #d9d9d9;
 }
 
+/* 長い曲名は2行までにして「…」で省略する */
 .title {
-  min-width: 0;
-  font-size: 28px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 18px;
   color: #111;
-  line-height: 1.2;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
