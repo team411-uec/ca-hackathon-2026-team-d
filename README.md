@@ -1,8 +1,7 @@
 # ハモカラ
 
-<!-- デモ動画（YouTube等に公開したらURLを差し替える） -->
-
-[![デモ動画のサムネイル](./images/demo-thumb.jpg)](https://drive.google.com/file/d/1SWszwXN64utaQGjAEYXmrPD79gwd4NOr/view)
+[![デモ動画のサムネイル](./images/demo-thumb.jpg)](https://youtu.be/CK-U7-1yNzI)
+https://youtu.be/CK-U7-1yNzI
 
 > **Webアプリ**: https://hamokara.pages.dev
 
