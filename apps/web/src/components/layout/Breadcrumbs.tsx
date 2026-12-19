@@ -9,6 +9,7 @@ const LABELS: Record<string, string> = {
   "/pitch/analyze": "解析",
   "/pitch-check": "ピッチ確認",
   "/karaoke": "ランダムカラオケ",
+  "/match": "曲かぶり",
 };
 
 const NOT_FOUND_LABEL = "ページが見つかりません";
