@@ -1,0 +1,376 @@
+/* 見出しの色（--color-header）は背景との差が小さいので、読む文字には濃い紫を使う */
+.page {
+  --color-accent-text: #6f5380;
+  --color-muted: #5f6672;
+  --color-line: #e6d9ea;
+  --color-control-border: #8f7a9b;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 375px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pageTitle,
+.modalTitle,
+.heading {
+  margin: 0;
+  color: var(--color-accent-text);
+  font-weight: normal;
+}
+
+.pageTitle {
+  font-size: 1.75rem;
+  text-align: center;
+}
+
+.modalTitle {
+  font-size: 1.5rem;
+}
+
+.heading {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
+
+/* ---------- 切り替え ---------- */
+
+.segment {
+  display: flex;
+  border: 2px solid var(--color-header);
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.segmentButton {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* 色だけで区別しないように、選択中には下線も付ける */
+.segmentButton[aria-pressed="true"] {
+  background: var(--color-header);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.sort {
+  margin-bottom: 12px;
+}
+
+/* ---------- 入力 ---------- */
+
+.searchRow {
+  display: flex;
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input {
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.searchRow .input {
+  flex: 1 1 0;
+}
+
+.fileInput {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ---------- ボタン ---------- */
+
+.primaryButton,
+.secondaryButton,
+.smallButton,
+.textButton,
+.removeButton,
+.mark {
+  min-height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.primaryButton,
+.secondaryButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 10px 16px;
+}
+
+.primaryButton {
+  background: var(--color-card);
+}
+
+.secondaryButton {
+  border: 2px solid var(--color-control-border);
+}
+
+.smallButton {
+  flex-shrink: 0;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--color-card);
+}
+
+.textButton {
+  width: 100%;
+  color: var(--color-accent-text);
+  text-decoration: underline;
+}
+
+.removeButton {
+  flex-shrink: 0;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+}
+
+.mark {
+  padding: 0 16px;
+  background: #f0e6f3;
+}
+
+.mark[aria-pressed="true"] {
+  background: var(--color-card);
+}
+
+/* 色だけで区別しないように、付いている印には音符かハートを出す。
+   \FE0E は、スマホで絵文字に変わるのを防ぐ指定 */
+.sing[aria-pressed="true"]::before,
+.singLabel::before {
+  content: "♪\FE0E  ";
+}
+
+.like[aria-pressed="true"]::before,
+.likeLabel::before {
+  content: "♥\FE0E  ";
+}
+
+.primaryButton:active,
+.secondaryButton:active,
+.smallButton:active:not(:disabled),
+.mark:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.smallButton:disabled,
+.mark:disabled {
+  cursor: not-allowed;
+}
+
+.smallButton:disabled,
+.mark:disabled {
+  background: #ece6ee;
+  color: var(--color-muted);
+}
+
+.page :is(button, input):focus-visible,
+.secondaryButton:has(:focus-visible) {
+  outline: 3px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+.segmentButton:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---------- 一覧 ---------- */
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > li {
+  padding-block: 10px;
+  border-top: 1px solid var(--color-line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.results {
+  padding: 0 12px;
+  border: 1px solid var(--color-header);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.results .list > li:first-child {
+  border-top: none;
+}
+
+.artwork {
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #ece6ee;
+}
+
+.songItem,
+.rowText {
+  display: flex;
+  flex-direction: column;
+}
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 1rem;
+}
+
+.artist,
+.people {
+  font-size: 0.875rem;
+}
+
+.artist {
+  color: var(--color-muted);
+}
+
+.people {
+  color: var(--color-accent-text);
+}
+
+.marks {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  background: #f0e6f3;
+}
+
+.chipName {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* 曲が多くても「閉じる」が見えるように、一覧の中だけをスクロールする */
+.memberSongs {
+  flex-shrink: 0;
+  width: 100%;
+  max-height: 55dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  text-align: left;
+}
+
+.memberMarks {
+  display: flex;
+  gap: 12px;
+  color: var(--color-accent-text);
+  font-size: 0.875rem;
+}
+
+/* ---------- お知らせ ---------- */
+
+.note,
+.error,
+.message {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.note {
+  color: var(--color-muted);
+}
+
+.error {
+  color: #b3261e;
+}
+
+.message {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #f0e6f3;
+}
+
+/* ---------- QR ---------- */
+
+/* 白い余白は画像の中にあるので、幅いっぱいに出してマスをなるべく大きくする */
+.qr {
+  display: block;
+  flex-shrink: 0;
+  width: calc(100% + 24px);
+  height: auto;
+  margin-inline: -12px;
+  border-radius: 8px;
+}
+
+.camera {
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: #1f2937;
+  object-fit: cover;
+}
